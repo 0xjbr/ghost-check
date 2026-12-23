@@ -28,6 +28,7 @@ function isPublic(ip) {
 }
 
 function offsetMinutes(zone, when) {
+  if (!zone) return null; // Without this, Intl silently uses the device's own zone.
   try {
     const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'}).formatToParts(when).map(p => [p.type, +p.value]));
     return Math.round((Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute) - Math.floor(when / 60000) * 60000) / 60000);
